@@ -745,9 +745,11 @@ impl<'repo> StackTransaction<'repo> {
             );
             new_applied.push(patchname.clone());
         }
-        self.ui.print_uncommitted(new_applied.as_ref())?;
+        let num_uncommitted = new_applied.len();
         new_applied.append(&mut self.applied);
         self.applied = new_applied;
+        self.ui
+            .print_uncommitted(&self.applied[..num_uncommitted])?;
         Ok(())
     }
 

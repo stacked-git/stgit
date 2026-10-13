@@ -2,6 +2,8 @@
 
 //! `stg version` implementation.
 
+use std::io::Write;
+
 use anyhow::Result;
 use clap::ArgMatches;
 
@@ -33,17 +35,18 @@ fn run(matches: &ArgMatches) -> Result<()> {
         .unwrap_or_default();
     if matches.get_flag("short") {
         let bin_name = env!("CARGO_BIN_NAME");
-        println!("{bin_name} {pkg_version}{hash_suffix}");
+        writeln!(std::io::stdout(), "{bin_name} {pkg_version}{hash_suffix}")?;
     } else {
         let license_id = env!("CARGO_PKG_LICENSE");
-        println!(
+        writeln!(
+            std::io::stdout(),
             "Stacked Git {pkg_version}{hash_suffix}\n\
              Copyright (C) 2005-2026 StGit authors\n\
              This is free software: you are free to change and redistribute it.\n\
              There is NO WARRANTY, to the extent permitted by law.\n\
              SPDX-License-Identifier: {license_id}",
-        );
-        println!("{}", StupidContext::default().version()?);
+        )?;
+        writeln!(std::io::stdout(), "{}", StupidContext::default().version()?)?;
     }
     Ok(())
 }

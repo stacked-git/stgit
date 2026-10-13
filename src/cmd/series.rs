@@ -472,7 +472,7 @@ fn run(matches: &ArgMatches) -> Result<()> {
     }
 
     if matches.get_flag("count") {
-        println!("{}", patches.len());
+        writeln!(std::io::stdout(), "{}", patches.len())?;
         return Ok(());
     }
 

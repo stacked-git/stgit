@@ -12,6 +12,8 @@ mod protect;
 mod rename;
 mod unprotect;
 
+use std::io::Write;
+
 use anyhow::Result;
 use bstr::ByteSlice;
 
@@ -103,7 +105,7 @@ fn run(matches: &clap::ArgMatches) -> Result<()> {
     } else if let Some(target_branch_loc) = matches.get_one::<BranchLocator>("branch-any") {
         switch(&repo, matches, target_branch_loc)
     } else if let Ok(branch) = repo.get_current_branch() {
-        println!("{}", branch.get_branch_name()?);
+        writeln!(std::io::stdout(), "{}", branch.get_branch_name()?)?;
         Ok(())
     } else {
         // Print nothing if HEAD is detached; same as `git branch --show-current`.

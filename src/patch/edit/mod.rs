@@ -15,7 +15,7 @@ mod trailers;
 use std::{
     ffi::OsString,
     fs::File,
-    io::{BufWriter, Read},
+    io::{BufWriter, Read, Write},
     path::PathBuf,
 };
 
@@ -439,9 +439,11 @@ impl<'a, 'repo> EditBuilder<'a, 'repo> {
             if path.to_str() == Some("-") {
                 let mut stream = BufWriter::new(std::io::stdout());
                 patch_description.write(&mut stream)?;
+                stream.flush()?;
             } else {
                 let mut stream = BufWriter::new(File::create(&path)?);
                 patch_description.write(&mut stream)?;
+                stream.flush()?;
             };
             return Ok(EditOutcome::TemplateSaved(path));
         }

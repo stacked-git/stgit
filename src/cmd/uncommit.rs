@@ -2,7 +2,7 @@
 
 //! `stg uncommit` implementation.
 
-use std::rc::Rc;
+use std::{io::Write, rc::Rc};
 
 use anyhow::{Result, anyhow};
 use clap::{Arg, ArgMatches};
@@ -121,9 +121,13 @@ fn run(matches: &ArgMatches) -> Result<()> {
         };
 
         if exclusive {
-            println!("Uncommitting to {} (exclusive)", target_commit.id());
+            writeln!(
+                std::io::stdout(),
+                "Uncommitting to {} (exclusive)",
+                target_commit.id()
+            )?;
         } else {
-            println!("Uncommitting to {}", target_commit.id());
+            writeln!(std::io::stdout(), "Uncommitting to {}", target_commit.id())?;
         }
 
         let mut commits: Vec<Rc<gix::Commit<'_>>> = Vec::new();

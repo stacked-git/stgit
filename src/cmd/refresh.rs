@@ -3,6 +3,7 @@
 //! `stg refresh` implementation.
 
 use std::{
+    io::Write,
     path::{Path, PathBuf},
     rc::Rc,
 };
@@ -329,11 +330,13 @@ fn run(matches: &ArgMatches) -> Result<()> {
         .execute(&log_msg)?;
 
     if !absorb_success {
-        println!(
+        writeln!(
+            std::io::stdout(),
             "The new changes did not apply cleanly to {}. \
              They were saved in {}.",
-            patchname, temp_patchname,
-        );
+            patchname,
+            temp_patchname,
+        )?;
     }
 
     Ok(())

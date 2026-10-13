@@ -16,7 +16,7 @@ use anyhow::{Context, Result, anyhow};
 use bstr::{BStr, BString, ByteSlice, ByteVec};
 
 use super::{
-    command::{StupidCommand, StupidExitStatus, StupidOutput, git_command_error},
+    command::{StupidCommand, StupidOutput, git_command_error},
     diff::DiffFiles,
     oid::parse_oid,
     status::{StatusOptions, Statuses},
@@ -733,14 +733,10 @@ impl StupidContext<'_, '_> {
             command.arg("--");
             command.args(pathspecs);
         }
-        let output = command.stdout(Stdio::inherit()).output_git()?;
-        if output.status.is_signal(13) {
-            // `git log` process was killed by SIGPIPE, probably due to pager exiting before
-            // all log output could be written. This is normal, but `git log` does not print an
-            // error message to stderr, so we inject our own error string.
-            return Err(git_command_error("log", b"broken pipe"));
-        }
-        output.require_success("log")?;
+        command
+            .stdout(Stdio::inherit())
+            .output_git()?
+            .require_success("log")?;
         Ok(())
     }
 
@@ -1245,11 +1241,17 @@ impl StupidContext<'_, '_> {
                                 stdin.write_all(&[0])?;
                             }
                         }
-                        Ok(())
+                        Ok::<(), std::io::Error>(())
                     });
-                    handle
+                    match handle
                         .join()
                         .map_err(|_| anyhow!("failed writing pathspecs to stdin"))?
+                    {
+                        // `git update-index` exited without reading all of its input.
+                        // Its exit status reports why.
+                        Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => Ok(()),
+                        result => Ok(result?),
+                    }
                 });
                 write_result?;
             }

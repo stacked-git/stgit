@@ -41,6 +41,10 @@ const COMMAND_ERROR: i32 = 2;
 /// Process exit code for when a command halts due to merge conflicts.
 const CONFLICT_ERROR: i32 = 3;
 
+/// Process exit code for when output is cut short by a broken pipe, e.g. with
+/// `stg series | head`. Git exits with the same code in this case.
+const BROKEN_PIPE_ERROR: i32 = 141;
+
 /// Create base [`clap::Command`] instance.
 ///
 /// The base [`clap::Command`] returned by this function is intended to be supplemented
@@ -323,12 +327,12 @@ fn exit_with_result(result: Result<()>, color_choice: Option<termcolor::ColorCho
             // A command may use a custom clap error when doing argument validation after
             // calling Command::try_get_matches_from().
             if let Some(clap_err) = e.downcast_ref::<clap::Error>() {
-                clap_err.print().expect("clap can print its error message");
-                std::process::exit(if clap_err.use_stderr() {
-                    GENERAL_ERROR
-                } else {
-                    0
-                })
+                exit_with_clap_error(clap_err)
+            }
+
+            // Like git, exit quietly when the reader of StGit's output went away.
+            if is_broken_pipe(&e) {
+                std::process::exit(BROKEN_PIPE_ERROR)
             }
 
             print_error_message(color_choice, &e);
@@ -354,6 +358,33 @@ fn exit_with_result(result: Result<()>, color_choice: Option<termcolor::ColorCho
         }
     };
     std::process::exit(code)
+}
+
+/// Print clap error, which may be help or version information, and exit.
+///
+/// Help and version information are printed to stdout. Errors are printed to stderr
+/// where, as with other messages, failure to print is ignored.
+fn exit_with_clap_error(err: &clap::Error) -> ! {
+    if err.use_stderr() {
+        let _ = err.print();
+        std::process::exit(GENERAL_ERROR)
+    }
+    match err.print() {
+        Ok(()) => std::process::exit(0),
+        Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => {
+            std::process::exit(BROKEN_PIPE_ERROR)
+        }
+        Err(e) => panic!("clap could not print help: {e}"),
+    }
+}
+
+/// Determine whether an error was caused by a broken pipe.
+fn is_broken_pipe(err: &anyhow::Error) -> bool {
+    err.chain().any(|cause| {
+        cause
+            .downcast_ref::<std::io::Error>()
+            .is_some_and(|e| e.kind() == std::io::ErrorKind::BrokenPipe)
+    })
 }
 
 /// Change the current directory based on any -C options from the top-level Command
@@ -460,8 +491,7 @@ fn full_app_help(
     let err = command
         .try_get_matches_from(argv)
         .expect_err("command line should not have viable matches");
-    err.print().expect("failed to print clap error");
-    std::process::exit(if err.use_stderr() { GENERAL_ERROR } else { 0 })
+    exit_with_clap_error(&err)
 }
 
 /// Execute regular StGit subcommand.
@@ -510,10 +540,7 @@ fn execute_command(
             exit_with_result((command.run)(sub_matches), color_choice)
         }
 
-        Err(err) => {
-            err.print().expect("clap can print its error message");
-            std::process::exit(if err.use_stderr() { GENERAL_ERROR } else { 0 })
-        }
+        Err(err) => exit_with_clap_error(&err),
     }
 }
 
@@ -572,7 +599,19 @@ fn execute_shell_alias(
             alias.name, alias.command
         )
     }) {
-        Ok(status) => std::process::exit(status.code().unwrap_or(-1)),
+        Ok(status) => {
+            // Like git, report a child killed by a signal with 128 plus the signal number.
+            #[cfg(unix)]
+            let signal = std::os::unix::process::ExitStatusExt::signal(&status);
+            #[cfg(not(unix))]
+            let signal: Option<i32> = None;
+            std::process::exit(
+                status
+                    .code()
+                    .or_else(|| signal.map(|signal| 128 + signal))
+                    .unwrap_or(-1),
+            )
+        }
         Err(e) => exit_with_result(Err(e), color_choice),
     }
 }
@@ -685,49 +724,55 @@ fn get_dispatch_config() -> Result<DispatchConfig> {
 /// Print user-facing message to stderr.
 ///
 /// Any parts of `msg` enclosed in backticks (``) are highlighted in yellow.
+///
+/// Like git, failure to write to stderr, e.g. due to a broken pipe, is ignored.
 fn print_message(
     label: &str,
     label_color: termcolor::Color,
     stderr: &mut termcolor::StandardStream,
     msg: &str,
 ) {
+    let _ = write_message(label, label_color, stderr, msg);
+}
+
+fn write_message(
+    label: &str,
+    label_color: termcolor::Color,
+    stderr: &mut termcolor::StandardStream,
+    msg: &str,
+) -> std::io::Result<()> {
     let mut color = termcolor::ColorSpec::new();
-    stderr
-        .set_color(color.set_fg(Some(label_color)).set_bold(true))
-        .unwrap();
-    write!(stderr, "{label}: ").unwrap();
-    stderr
-        .set_color(color.set_fg(None).set_bold(false))
-        .unwrap();
+    stderr.set_color(color.set_fg(Some(label_color)).set_bold(true))?;
+    write!(stderr, "{label}: ")?;
+    stderr.set_color(color.set_fg(None).set_bold(false))?;
     let mut remainder: &str = msg;
     loop {
         let parts: Vec<&str> = remainder.splitn(3, '`').collect();
         match parts.len() {
             0 => {
-                writeln!(stderr).unwrap();
+                writeln!(stderr)?;
                 break;
             }
             1 => {
-                writeln!(stderr, "{}", parts[0]).unwrap();
+                writeln!(stderr, "{}", parts[0])?;
                 break;
             }
             2 => {
-                writeln!(stderr, "{}`{}", parts[0], parts[1]).unwrap();
+                writeln!(stderr, "{}`{}", parts[0], parts[1])?;
                 break;
             }
             3 => {
-                write!(stderr, "{}`", parts[0]).unwrap();
-                stderr
-                    .set_color(color.set_fg(Some(termcolor::Color::Yellow)))
-                    .unwrap();
-                write!(stderr, "{}", parts[1]).unwrap();
-                stderr.set_color(color.set_fg(None)).unwrap();
-                write!(stderr, "`").unwrap();
+                write!(stderr, "{}`", parts[0])?;
+                stderr.set_color(color.set_fg(Some(termcolor::Color::Yellow)))?;
+                write!(stderr, "{}", parts[1])?;
+                stderr.set_color(color.set_fg(None))?;
+                write!(stderr, "`")?;
                 remainder = parts[2];
             }
             _ => panic!("unhandled split len"),
         }
     }
+    Ok(())
 }
 
 /// Print user-facing informational message to stderr.

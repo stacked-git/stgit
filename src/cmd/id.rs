@@ -2,6 +2,8 @@
 
 //! `stg id` implementation.
 
+use std::io::Write;
+
 use anyhow::Result;
 use clap::{Arg, ArgMatches};
 
@@ -56,6 +58,6 @@ fn run(matches: &ArgMatches) -> Result<()> {
         .transpose()?
         .unwrap_or_else(|| stack.get_branch_head().id);
 
-    println!("{oid}");
+    writeln!(std::io::stdout(), "{oid}")?;
     Ok(())
 }

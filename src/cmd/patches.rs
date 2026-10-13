@@ -129,7 +129,7 @@ fn run(matches: &ArgMatches) -> Result<()> {
         for patchname in stack.applied() {
             let patch_commit = stack.get_patch_commit(patchname);
             if revs.contains(&patch_commit.id) {
-                println!("{patchname}");
+                writeln!(std::io::stdout(), "{patchname}")?;
             }
         }
     }
