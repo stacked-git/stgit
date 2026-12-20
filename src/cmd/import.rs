@@ -138,6 +138,11 @@ fn make() -> clap::Command {
                 .long("strip")
                 .short('p')
                 .help("Remove <n> leading components from diff paths (default 1)")
+                .long_help(
+                    "Remove <n> leading components from diff paths, as with `git apply -p`. \
+                     The default of 1 strips the \"a/\" and \"b/\" prefixes of Git-style \
+                     diffs.",
+                )
                 .value_name("n")
                 .value_parser(crate::argset::parse_usize),
         )
