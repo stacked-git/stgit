@@ -469,6 +469,8 @@ impl StupidContext<'_, '_> {
 
         command
             .stdout(Stdio::inherit())
+            // As with git alone, a pager started by git inherits StGit's stderr.
+            .stderr(Stdio::inherit())
             .output_git()?
             .require_success("diff")?;
         Ok(())
@@ -735,6 +737,8 @@ impl StupidContext<'_, '_> {
         }
         command
             .stdout(Stdio::inherit())
+            // As with git alone, a pager started by git inherits StGit's stderr.
+            .stderr(Stdio::inherit())
             .output_git()?
             .require_success("log")?;
         Ok(())
@@ -1092,6 +1096,8 @@ impl StupidContext<'_, '_> {
 
         command
             .stdout(Stdio::inherit())
+            // As with git alone, a pager started by git inherits StGit's stderr.
+            .stderr(Stdio::inherit())
             .output_git()?
             .require_success("show")?;
         Ok(())

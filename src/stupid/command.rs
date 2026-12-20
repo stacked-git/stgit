@@ -119,7 +119,12 @@ impl StupidOutput for Output {
 pub(super) fn git_command_error(command: &str, stderr: &[u8]) -> anyhow::Error {
     let err_str = stderr.to_str_lossy();
     let err_str = err_str.trim_end();
-    anyhow!(err_str.to_string()).context(format!("`git {command}`"))
+    if err_str.is_empty() {
+        // Nothing was captured, e.g. because stderr was inherited.
+        anyhow!("`git {command}` failed")
+    } else {
+        anyhow!(err_str.to_string()).context(format!("`git {command}`"))
+    }
 }
 
 /// Make error for a git command killed by SIGPIPE.
