@@ -31,10 +31,10 @@ pub(super) fn dispatch(repo: &gix::Repository, matches: &clap::ArgMatches) -> Re
     let mut branchnames = Vec::new();
     for local_branch in repo.references()?.local_branches()?.filter_map(Result::ok) {
         let local_branch = Branch::wrap(local_branch);
-        if let Ok(branchname) = local_branch.get_branch_partial_name() {
-            if !branchname.as_ref().ends_with(".stgit") {
-                branchnames.push(branchname);
-            }
+        if let Ok(branchname) = local_branch.get_branch_partial_name()
+            && !branchname.as_ref().ends_with(".stgit")
+        {
+            branchnames.push(branchname);
         }
     }
 

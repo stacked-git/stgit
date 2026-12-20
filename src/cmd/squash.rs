@@ -90,12 +90,11 @@ fn run(matches: &ArgMatches) -> Result<()> {
 
     let patchname: Option<PatchName> = matches.get_one::<PatchName>("name").cloned();
 
-    if let Some(patchname) = patchname.as_ref() {
-        if !squash_patchnames.contains(patchname) {
-            if let Some(colliding_patchname) = stack.collides(patchname) {
-                return Err(anyhow!("patch name `{colliding_patchname}` already taken"));
-            }
-        }
+    if let Some(patchname) = patchname.as_ref()
+        && !squash_patchnames.contains(patchname)
+        && let Some(colliding_patchname) = stack.collides(patchname)
+    {
+        return Err(anyhow!("patch name `{colliding_patchname}` already taken"));
     }
 
     if squash_patchnames.len() < 2 {

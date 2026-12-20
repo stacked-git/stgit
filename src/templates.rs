@@ -14,16 +14,16 @@ pub(crate) fn get_template(repo: &gix::Repository, name: &str) -> Result<Option<
     // I.e. .git/<name>
     template_paths.push(repo.common_dir().join(name));
 
-    if let Some(config_home) = std::env::var_os("XDG_CONFIG_HOME") {
-        if !config_home.is_empty() {
-            // I.e. ~/.config/stgit/templates/<name>
-            template_paths.push(
-                Path::new(&config_home)
-                    .join("stgit")
-                    .join("templates")
-                    .join(name),
-            );
-        }
+    if let Some(config_home) = std::env::var_os("XDG_CONFIG_HOME")
+        && !config_home.is_empty()
+    {
+        // I.e. ~/.config/stgit/templates/<name>
+        template_paths.push(
+            Path::new(&config_home)
+                .join("stgit")
+                .join("templates")
+                .join(name),
+        );
     }
 
     if let Some(user_home) = std::env::var_os("HOME") {

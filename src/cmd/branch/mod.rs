@@ -150,10 +150,10 @@ fn set_description(
         {
             value.delete();
         }
-        if let Ok(section) = local_config_file.section("branch", Some(branchname.into())) {
-            if section.body().num_values() == 0 {
-                local_config_file.remove_section_by_id(section.id());
-            }
+        if let Ok(section) = local_config_file.section("branch", Some(branchname.into()))
+            && section.body().num_values() == 0
+        {
+            local_config_file.remove_section_by_id(section.id());
         }
     } else {
         local_config_file.set_raw_value_by(
@@ -201,10 +201,10 @@ fn set_stgit_parent(
         ) {
             value.delete();
         }
-        if let Ok(section) = local_config_file.section("branch", Some(subsection.as_str().into())) {
-            if section.body().num_values() == 0 {
-                local_config_file.remove_section_by_id(section.id());
-            }
+        if let Ok(section) = local_config_file.section("branch", Some(subsection.as_str().into()))
+            && section.body().num_values() == 0
+        {
+            local_config_file.remove_section_by_id(section.id());
         }
     }
 

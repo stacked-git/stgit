@@ -191,10 +191,10 @@ impl<'repo> TemporaryMessage<'repo> {
 impl Drop for TemporaryMessage<'_> {
     fn drop(&mut self) {
         let msg_path = self.work_dir.join(&self.filename);
-        if msg_path.is_file() {
-            if let Err(e) = std::fs::remove_file(&msg_path) {
-                panic!("failed to remove temp message {msg_path:?}: {e}");
-            }
+        if msg_path.is_file()
+            && let Err(e) = std::fs::remove_file(&msg_path)
+        {
+            panic!("failed to remove temp message {msg_path:?}: {e}");
         }
     }
 }

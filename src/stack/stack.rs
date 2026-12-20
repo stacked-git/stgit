@@ -270,10 +270,9 @@ impl<'repo> Stack<'repo> {
             }
             if let Ok(section) = local_config_file
                 .section_by_key(format!("{section}.{subsection}").as_bytes().as_bstr())
+                && section.body().num_values() == 0
             {
-                if section.body().num_values() == 0 {
-                    local_config_file.remove_section_by_id(section.id());
-                }
+                local_config_file.remove_section_by_id(section.id());
             }
         }
 

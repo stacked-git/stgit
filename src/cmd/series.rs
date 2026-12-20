@@ -395,25 +395,23 @@ fn run(matches: &ArgMatches) -> Result<()> {
         let show_unapplied = unapplied_flag || all_flag || !(applied_flag || hidden_flag);
         let show_hidden = hidden_flag || all_flag;
 
-        if show_applied {
-            if let Some((last_patchname, rest)) = stack.applied().split_last() {
-                for patchname in rest {
-                    patches.push(Entry {
-                        patchname: patchname.clone(),
-                        commit_id: stack.get_patch_commit_id(patchname),
-                        sigil: '+',
-                        index: stack.index_of(patchname),
-                        offset_from_top: stack.distance_from(patchname, Some(last_patchname)),
-                    });
-                }
+        if show_applied && let Some((last_patchname, rest)) = stack.applied().split_last() {
+            for patchname in rest {
                 patches.push(Entry {
-                    patchname: last_patchname.clone(),
-                    commit_id: stack.get_patch_commit_id(last_patchname),
-                    sigil: '>',
-                    index: stack.index_of(last_patchname),
-                    offset_from_top: 0,
+                    patchname: patchname.clone(),
+                    commit_id: stack.get_patch_commit_id(patchname),
+                    sigil: '+',
+                    index: stack.index_of(patchname),
+                    offset_from_top: stack.distance_from(patchname, Some(last_patchname)),
                 });
             }
+            patches.push(Entry {
+                patchname: last_patchname.clone(),
+                commit_id: stack.get_patch_commit_id(last_patchname),
+                sigil: '>',
+                index: stack.index_of(last_patchname),
+                offset_from_top: 0,
+            });
         }
 
         if show_unapplied {
@@ -635,11 +633,11 @@ fn run(matches: &ArgMatches) -> Result<()> {
             stdout.set_color(color_spec.set_fg(Some(termcolor::Color::Black)))?;
             write!(stdout, " #")?;
             let summary = commit_ref.message_summary();
-            if !summary.is_empty() {
-                if let Ok(summary) = summary.to_str() {
-                    stdout.set_color(color_spec.set_fg(None))?;
-                    write!(stdout, " {summary}")?;
-                }
+            if !summary.is_empty()
+                && let Ok(summary) = summary.to_str()
+            {
+                stdout.set_color(color_spec.set_fg(None))?;
+                write!(stdout, " {summary}")?;
             }
         }
         color_spec.clear();

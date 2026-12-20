@@ -94,30 +94,30 @@ where
 {
     let mut aliases = get_default_aliases();
 
-    if let Some(config_file) = config_file {
-        if let Some(sections) = config_file.sections_by_name("stgit") {
-            for section in sections
-                .filter(|section| section.header().subsection_name() == Some("alias".into()))
-            {
-                for value_name in section.value_names() {
-                    let name = value_name.as_str();
-                    if let Some(value) = section
-                        .value(name)
-                        .and_then(|v| (!v.is_empty()).then_some(v))
-                    {
-                        if !exclude(name) {
-                            let command = value.to_str().map_err(|_| {
-                                anyhow!(
-                                    "alias value for `{name}` in {} is not valid UTF-8",
-                                    config_source_str(section.meta().source)
-                                )
-                            })?;
-                            let alias = Alias::new(name, command);
-                            aliases.insert(name.to_string(), alias);
-                        }
-                    } else {
-                        aliases.remove(name);
+    if let Some(config_file) = config_file
+        && let Some(sections) = config_file.sections_by_name("stgit")
+    {
+        for section in
+            sections.filter(|section| section.header().subsection_name() == Some("alias".into()))
+        {
+            for value_name in section.value_names() {
+                let name = value_name.as_str();
+                if let Some(value) = section
+                    .value(name)
+                    .and_then(|v| (!v.is_empty()).then_some(v))
+                {
+                    if !exclude(name) {
+                        let command = value.to_str().map_err(|_| {
+                            anyhow!(
+                                "alias value for `{name}` in {} is not valid UTF-8",
+                                config_source_str(section.meta().source)
+                            )
+                        })?;
+                        let alias = Alias::new(name, command);
+                        aliases.insert(name.to_string(), alias);
                     }
+                } else {
+                    aliases.remove(name);
                 }
             }
         }

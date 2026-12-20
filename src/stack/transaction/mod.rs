@@ -307,10 +307,10 @@ impl<'repo> ExecuteContext<'repo> {
         if let Some(err) = error {
             Err(err)
         } else {
-            if !ui.printed_top() {
-                if let Some(top_patchname) = trans_top_patchname.as_ref() {
-                    ui.print_top(top_patchname)?;
-                }
+            if !ui.printed_top()
+                && let Some(top_patchname) = trans_top_patchname.as_ref()
+            {
+                ui.print_top(top_patchname)?;
             }
 
             Ok(stack)
@@ -667,10 +667,10 @@ impl<'repo> StackTransaction<'repo> {
 
             assert_eq!(self.applied, applied);
 
-            if to_push.is_empty() {
-                if let Some(last) = applied.last() {
-                    self.ui.print_pushed(last, PushStatus::Unmodified, true)?;
-                }
+            if to_push.is_empty()
+                && let Some(last) = applied.last()
+            {
+                self.ui.print_pushed(last, PushStatus::Unmodified, true)?;
             }
         }
 
@@ -809,14 +809,13 @@ impl<'repo> StackTransaction<'repo> {
     ) -> Result<()> {
         if new_patchname == old_patchname {
             return Ok(());
-        } else if let Some(colliding_patchname) = self.stack.collides(new_patchname) {
-            if colliding_patchname != old_patchname
-                && self.updated_patches.contains_key(colliding_patchname)
-            {
-                return Err(anyhow!(
-                    "new patch name `{new_patchname}` collides with `{colliding_patchname}`"
-                ));
-            }
+        } else if let Some(colliding_patchname) = self.stack.collides(new_patchname)
+            && colliding_patchname != old_patchname
+            && self.updated_patches.contains_key(colliding_patchname)
+        {
+            return Err(anyhow!(
+                "new patch name `{new_patchname}` collides with `{colliding_patchname}`"
+            ));
         }
         if !self.stack.has_patch(old_patchname) {
             return Err(anyhow!("patch `{old_patchname}` does not exist"));

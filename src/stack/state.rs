@@ -391,22 +391,19 @@ impl<'repo> StackState<'repo> {
         let commit = &self.patches[patchname].commit;
         let commit_ref = commit.decode()?;
 
-        if let Some(prev_state) = prev_state {
-            if let Some(prev_patch) = prev_state.patches.get(patchname) {
-                if prev_patch.commit.id == commit.id {
-                    if let Some(prev_patches_tree) = prev_patches_tree {
-                        let patchname_str: &str = patchname.as_ref();
-                        if let Some(prev_patch_entry) = prev_patches_tree
-                            .iter()
-                            .filter_map(Result::ok)
-                            .find(|entry_ref| entry_ref.filename() == patchname_str.as_bytes())
-                        {
-                            if prev_patch_entry.mode() == gix::objs::tree::EntryKind::Blob.into() {
-                                return Ok(prev_patch_entry.object_id());
-                            }
-                        }
-                    }
-                }
+        if let Some(prev_state) = prev_state
+            && let Some(prev_patch) = prev_state.patches.get(patchname)
+            && prev_patch.commit.id == commit.id
+            && let Some(prev_patches_tree) = prev_patches_tree
+        {
+            let patchname_str: &str = patchname.as_ref();
+            if let Some(prev_patch_entry) = prev_patches_tree
+                .iter()
+                .filter_map(Result::ok)
+                .find(|entry_ref| entry_ref.filename() == patchname_str.as_bytes())
+                && prev_patch_entry.mode() == gix::objs::tree::EntryKind::Blob.into()
+            {
+                return Ok(prev_patch_entry.object_id());
             }
         }
 

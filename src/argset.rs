@@ -136,11 +136,11 @@ pub(crate) fn get_diff_opts(
 ) -> Vec<String> {
     let mut opts = Vec::new();
 
-    if let Some(value) = config.string("stgit.diff-opts") {
-        if let Ok(value) = value.to_str() {
-            for arg in value.split_ascii_whitespace() {
-                opts.push(String::from(arg));
-            }
+    if let Some(value) = config.string("stgit.diff-opts")
+        && let Ok(value) = value.to_str()
+    {
+        for arg in value.split_ascii_whitespace() {
+            opts.push(String::from(arg));
         }
     }
 

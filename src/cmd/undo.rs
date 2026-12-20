@@ -120,17 +120,16 @@ enum URState {
 
 fn parse_undo_redo_message(msg: &BStr) -> Option<URState> {
     let fields: Vec<_> = msg.fields_with(|c| c.is_ascii_whitespace()).collect();
-    if fields.len() == 2 {
-        if let Some(n) = fields[1]
+    if fields.len() == 2
+        && let Some(n) = fields[1]
             .to_str()
             .ok()
             .and_then(|s| s.parse::<isize>().ok())
-        {
-            if fields[0] == b"undo" {
-                return Some(URState::Undo(n));
-            } else if fields[0] == b"redo" {
-                return Some(URState::Redo(n));
-            }
+    {
+        if fields[0] == b"undo" {
+            return Some(URState::Undo(n));
+        } else if fields[0] == b"redo" {
+            return Some(URState::Redo(n));
         }
     }
     None

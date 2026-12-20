@@ -7,15 +7,15 @@ use anyhow::{Result, anyhow};
 /// The incoming string is expected to be of the form `name <email>`. It is an error if
 /// either the name or email contain extra `<` or `>` characters.
 pub(crate) fn parse_name_email(name_email: &str) -> Result<(&str, &str)> {
-    if let Some((name, rem)) = name_email.split_once('<') {
-        if let Some((email, rem)) = rem.split_once('>') {
-            let name = name.trim();
-            let email = email.trim();
-            check_name(name)?;
-            check_email(email)?;
-            if rem.trim().is_empty() {
-                return Ok((name, email));
-            }
+    if let Some((name, rem)) = name_email.split_once('<')
+        && let Some((email, rem)) = rem.split_once('>')
+    {
+        let name = name.trim();
+        let email = email.trim();
+        check_name(name)?;
+        check_email(email)?;
+        if rem.trim().is_empty() {
+            return Ok((name, email));
         }
     }
     Err(anyhow!("invalid name and email `{name_email}`"))

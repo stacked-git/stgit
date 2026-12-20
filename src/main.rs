@@ -527,10 +527,10 @@ fn execute_shell_alias(
     color_choice: Option<termcolor::ColorChoice>,
     repo: Option<&gix::Repository>,
 ) -> ! {
-    if let Some(first_arg) = user_args.first() {
-        if [OsString::from("-h"), OsString::from("--help")].contains(first_arg) {
-            eprintln!("'{}' is aliased to '!{}'", alias.name, alias.command);
-        }
+    if let Some(first_arg) = user_args.first()
+        && [OsString::from("-h"), OsString::from("--help")].contains(first_arg)
+    {
+        eprintln!("'{}' is aliased to '!{}'", alias.name, alias.command);
     }
 
     // TODO: Git chooses its shell path at compile time based on OS or user override.
@@ -553,16 +553,16 @@ fn execute_shell_alias(
     };
     command.args(user_args);
 
-    if let Some(repo) = repo {
-        if let Some(work_dir) = repo.workdir() {
-            command.current_dir(work_dir);
-            if let Ok(Some(prefix)) = repo.prefix() {
-                let mut prefix = prefix.as_os_str().to_owned();
-                if !prefix.is_empty() {
-                    prefix.push("/");
-                }
-                command.env("GIT_PREFIX", prefix);
+    if let Some(repo) = repo
+        && let Some(work_dir) = repo.workdir()
+    {
+        command.current_dir(work_dir);
+        if let Ok(Some(prefix)) = repo.prefix() {
+            let mut prefix = prefix.as_os_str().to_owned();
+            if !prefix.is_empty() {
+                prefix.push("/");
             }
+            command.env("GIT_PREFIX", prefix);
         }
     }
 
@@ -595,10 +595,10 @@ fn execute_stgit_alias(
 ) -> ! {
     let result = match alias.split() {
         Ok(alias_args) => {
-            if let Some(first_user_arg) = user_args.first() {
-                if [OsString::from("-h"), OsString::from("--help")].contains(first_user_arg) {
-                    eprintln!("'{}' is aliased to '{}'", alias.name, alias.command);
-                }
+            if let Some(first_user_arg) = user_args.first()
+                && [OsString::from("-h"), OsString::from("--help")].contains(first_user_arg)
+            {
+                eprintln!("'{}' is aliased to '{}'", alias.name, alias.command);
             }
 
             let mut user_args = user_args;

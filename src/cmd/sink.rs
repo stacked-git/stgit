@@ -143,12 +143,12 @@ fn run(matches: &ArgMatches) -> Result<()> {
             return Err(super::Error::NoAppliedPatches.into());
         };
 
-    if let Some(target_patch) = &opt_target {
-        if patches.contains(target_patch) {
-            return Err(anyhow!(
-                "target patch `{target_patch}` may not also be a patch to sink",
-            ));
-        }
+    if let Some(target_patch) = &opt_target
+        && patches.contains(target_patch)
+    {
+        return Err(anyhow!(
+            "target patch `{target_patch}` may not also be a patch to sink",
+        ));
     }
 
     let mut remaining_unapplied: Vec<PatchName> = stack

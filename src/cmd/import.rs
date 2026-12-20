@@ -699,12 +699,11 @@ fn split_patch(content: Vec<u8>) -> Result<(BString, BString)> {
     for line in content.lines_with_terminator() {
         if line.starts_with(b"diff -") || line.starts_with(b"Index: ") {
             break;
-        } else if let Some(rem) = line.strip_prefix(b"---") {
-            if rem.trim_with(|c| c.is_ascii_whitespace()).is_empty()
-                || (rem.len() >= 2 && rem[0] == b' ' && !rem[1].is_ascii_whitespace())
-            {
-                break;
-            }
+        } else if let Some(rem) = line.strip_prefix(b"---")
+            && (rem.trim_with(|c| c.is_ascii_whitespace()).is_empty()
+                || (rem.len() >= 2 && rem[0] == b' ' && !rem[1].is_ascii_whitespace()))
+        {
+            break;
         }
 
         pos += line.len();
