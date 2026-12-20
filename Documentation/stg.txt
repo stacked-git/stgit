@@ -173,6 +173,46 @@ is patch +a-patch+ on branch +some-branch+.
 If you need to pass a given StGit reference to a Git command,
 linkstg:id[] will convert it to a Git commit id for you.
 
+Stack change output
+~~~~~~~~~~~~~~~~~~~
+
+Commands that modify the stack, such as linkstg:push[], linkstg:pop[],
+and linkstg:commit[], report each change on its own line as a sigil
+followed by the affected patch name or patch range. For example,
+`stg commit p0..p3` outputs `$ p0..p3`. The sigils are:
+
+`+`::
+  Patch was pushed (or uncommitted).
+
+`>`::
+  Patch was pushed, or otherwise became, the topmost applied patch.
+
+`-`::
+  Patch was popped (or unhidden).
+
+`&`::
+  Patch was updated, e.g. refreshed or edited.
+
+`$`::
+  Patch was committed.
+
+`#`::
+  Patch was deleted.
+
+`!`::
+  Patch was hidden.
+
+`@`::
+  Stack was rolled back to this patch, or to `{base}`, after a failed
+  operation.
+
+Renamed patches are shown as `old-name => new-name`. Pushed patches
+may be followed by a status: `(new)`, `(modified)`, `(empty)`,
+`(merged)`, or `(conflict)`.
+
+These sigils are distinct from the prefixes used by linkstg:series[]
+to show the state of each patch in the stack.
+
 OPTIONS
 -------
 
