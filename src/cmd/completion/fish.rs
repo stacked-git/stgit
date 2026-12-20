@@ -370,7 +370,9 @@ fn get_arg_completion_params(arg: &clap::Arg) -> ShStream {
             "patchranges-all" | "set-tree" | "stgit-revision" => {
                 params.word("-kxa '(__fish_stg_patches --all)'");
             }
-            "patchranges-applied" => params.word("-kxa '(__fish_stg_patches --applied)'"),
+            "patchranges-applied" | "target-above" | "target-below" => {
+                params.word("-kxa '(__fish_stg_patches --applied)'");
+            }
             "patchranges-hidden" => params.word("-kxa '(__fish_stg_patches --hidden)'"),
             "patchranges-unapplied" => params.word("-kxa '(__fish_stg_patches --unapplied)'"),
             "pathspecs" => params.word("-F"),

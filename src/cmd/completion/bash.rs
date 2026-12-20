@@ -254,6 +254,11 @@ fn insert_compreply(script: &mut ShStream, arg: &clap::Arg) {
                     "mapfile -t COMPREPLY < <(compgen -W \"$(_visible_patches)\" -- \"$cur\")",
                 );
             }
+            "target-above" | "target-below" => {
+                script.line(
+                    "mapfile -t COMPREPLY < <(compgen -W \"$(_applied_patches)\" -- \"$cur\")",
+                );
+            }
             "patchranges" => {
                 script.line("_patch_range \"$(_visible_patches)\"");
             }
