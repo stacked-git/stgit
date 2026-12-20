@@ -2,7 +2,7 @@
 
 //! `stg branch --cleanup` implementation.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 use crate::{
     branchloc::BranchLocator,

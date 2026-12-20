@@ -4,13 +4,13 @@
 
 use std::fmt::Write;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::{Arg, ArgMatches};
 
 use crate::{
     color::get_color_stdout,
     ext::{CommitExtended, RepositoryExtended, SignatureExtended},
-    patch::{patchedit, patchrange, PatchName, PatchRange, RangeConstraint},
+    patch::{PatchName, PatchRange, RangeConstraint, patchedit, patchrange},
     print_info_message,
     stack::{InitializationPolicy, Stack, StackStateAccess, StackTransaction},
     stupid::Stupid,

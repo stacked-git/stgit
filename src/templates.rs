@@ -4,7 +4,7 @@
 
 use std::{borrow::Cow, collections::HashMap, path::Path};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::{BStr, BString, ByteVec};
 
 /// Get named patch template from template file.

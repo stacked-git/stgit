@@ -2,7 +2,7 @@
 
 //! Extension trait for [`gix::date::Time`].
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 /// Extend [`gix::date::Time`] with additional methods.
 pub(crate) trait TimeExtended {
@@ -101,10 +101,11 @@ mod tests {
     fn parse_8601_without_tz() {
         let time_str = "2005-04-07T22:13:09";
         let time = Time::parse_time(time_str).unwrap();
-        assert!(time
-            .format(gix::date::time::format::ISO8601_STRICT)
-            .unwrap()
-            .starts_with(time_str));
+        assert!(
+            time.format(gix::date::time::format::ISO8601_STRICT)
+                .unwrap()
+                .starts_with(time_str)
+        );
     }
 
     #[test]

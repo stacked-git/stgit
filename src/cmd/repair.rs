@@ -4,9 +4,9 @@
 
 use std::rc::Rc;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::ByteSlice;
-use indexmap::{indexset, IndexSet};
+use indexmap::{IndexSet, indexset};
 
 use crate::{
     color::get_color_stdout,

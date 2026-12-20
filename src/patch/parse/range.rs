@@ -3,8 +3,8 @@
 //! Parsing support for [`PatchRange`] and [`PatchRangeBounds`].
 
 use winnow::{
-    combinator::{alt, opt, separated_pair},
     ModalResult, Parser,
+    combinator::{alt, opt, separated_pair},
 };
 
 use super::patch_locator;

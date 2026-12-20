@@ -32,7 +32,7 @@ mod ui;
 
 use std::{collections::BTreeMap, rc::Rc};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use indexmap::IndexSet;
 
 pub(crate) use self::builder::TransactionBuilder;
@@ -40,7 +40,7 @@ use self::{
     options::{ConflictMode, TransactionOptions},
     ui::TransactionUserInterface,
 };
-use super::{state::StackState, StackAccess};
+use super::{StackAccess, state::StackState};
 use crate::{
     ext::{CommitExtended, RepositoryExtended},
     patch::PatchName,
@@ -1150,7 +1150,7 @@ impl<'repo> StackTransaction<'repo> {
                             msg: format!("{e:#}"),
                             conflicts: false,
                         }
-                        .into())
+                        .into());
                     }
                 }
             }

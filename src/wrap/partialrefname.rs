@@ -3,9 +3,9 @@
 use std::str::FromStr;
 
 use winnow::{
+    ModalResult, Parser,
     error::{ContextError, ErrMode, ParserError},
     stream::Stream,
-    ModalResult, Parser,
 };
 
 /// A partial git reference name.

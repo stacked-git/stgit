@@ -11,6 +11,6 @@ mod transaction;
 mod upgrade;
 
 pub(crate) use access::{StackAccess, StackStateAccess};
-pub(crate) use stack::{state_refname_from_branch_name, InitializationPolicy, Stack};
+pub(crate) use stack::{InitializationPolicy, Stack, state_refname_from_branch_name};
 pub(crate) use state::{PatchState, StackState};
 pub(crate) use transaction::{Error as TransactionError, StackTransaction};

@@ -8,7 +8,7 @@ use clap::{Arg, ArgMatches, ValueHint};
 use crate::{
     color::get_color_stdout,
     ext::RepositoryExtended,
-    patch::{patchedit, PatchLocator, SingleRevisionSpec},
+    patch::{PatchLocator, SingleRevisionSpec, patchedit},
     stack::{InitializationPolicy, Stack, StackStateAccess},
 };
 

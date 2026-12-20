@@ -9,7 +9,7 @@ use clap::{Arg, ArgMatches};
 
 use crate::{
     ext::RepositoryExtended,
-    stack::{state_refname_from_branch_name, InitializationPolicy, Stack, StackAccess},
+    stack::{InitializationPolicy, Stack, StackAccess, state_refname_from_branch_name},
     stupid::Stupid,
     wrap::PartialRefName,
 };

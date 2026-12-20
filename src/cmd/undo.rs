@@ -4,7 +4,7 @@
 
 use std::rc::Rc;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::{BStr, ByteSlice};
 use clap::Arg;
 

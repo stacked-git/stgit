@@ -3,8 +3,8 @@
 use std::path::PathBuf;
 
 use clap::{
-    builder::{self, ValueParser},
     Arg, ValueHint,
+    builder::{self, ValueParser},
 };
 
 use super::parse::{parse_email, parse_name, parse_name_email2};

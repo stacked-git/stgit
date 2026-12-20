@@ -4,7 +4,7 @@
 
 use std::io::Write;
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use bstr::{BStr, BString, ByteSlice};
 
 use crate::{ext::TimeExtended, patch::PatchName};

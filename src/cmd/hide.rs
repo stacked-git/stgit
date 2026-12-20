@@ -10,7 +10,7 @@ use crate::{
     branchloc::BranchLocator,
     color::get_color_stdout,
     ext::RepositoryExtended,
-    patch::{patchrange, PatchName, PatchRange, RangeConstraint},
+    patch::{PatchName, PatchRange, RangeConstraint, patchrange},
     stack::{InitializationPolicy, Stack, StackStateAccess},
 };
 

@@ -8,8 +8,8 @@ use super::{name, offsets};
 use crate::{
     branchloc::BranchLocator,
     patch::{
-        parse::{branch_locator, single_revision_spec, tilde_number},
         GitRevisionSuffix, PatchId, PatchLikeSpec, PatchLocator, SingleRevisionSpec,
+        parse::{branch_locator, single_revision_spec, tilde_number},
     },
     wrap::PartialRefName,
 };

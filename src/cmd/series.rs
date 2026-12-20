@@ -4,7 +4,7 @@
 
 use std::{io::Write, str::FromStr};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::ByteSlice;
 use clap::{Arg, ArgGroup, ArgMatches, ValueHint};
 use termcolor::WriteColor;
@@ -13,7 +13,7 @@ use crate::{
     argset,
     branchloc::BranchLocator,
     ext::{CommitExtended, RepositoryExtended},
-    patch::{patchrange, PatchName, PatchRange, RangeConstraint},
+    patch::{PatchName, PatchRange, RangeConstraint, patchrange},
     stack::{InitializationPolicy, Stack, StackAccess, StackStateAccess},
 };
 

@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::ByteSlice;
 
 /// Mapping of alias names to [`Alias`] structs.

@@ -3,15 +3,15 @@
 //! Parsing support for [`PatchLocator`].
 
 use winnow::{
+    ModalResult, Parser,
     ascii::hex_digit1,
     combinator::{alt, opt, repeat},
-    ModalResult, Parser,
 };
 
 use super::{
+    Sign,
     name::patch_name,
     numbers::{negative_int, nonplussed_int, plusative_int, sign, unsigned_int},
-    Sign,
 };
 use crate::patch::{PatchId, PatchLocator, PatchOffsetAtom, PatchOffsets};
 

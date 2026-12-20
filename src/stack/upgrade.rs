@@ -12,12 +12,12 @@
 
 use std::{
     collections::BTreeMap,
-    fs::{remove_dir, remove_dir_all, remove_file, File, OpenOptions},
+    fs::{File, OpenOptions, remove_dir, remove_dir_all, remove_file},
     io::{BufRead, BufReader},
     str::FromStr,
 };
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use bstr::{ByteSlice, ByteVec};
 
 use super::serde::{RawPatchState, RawStackState};

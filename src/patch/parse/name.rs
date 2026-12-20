@@ -3,9 +3,9 @@
 //! Parsing support for [`PatchName`].
 
 use winnow::{
+    ModalResult,
     error::{ContextError, ErrMode, ParserError},
     stream::Stream,
-    ModalResult,
 };
 
 use crate::patch::PatchName;

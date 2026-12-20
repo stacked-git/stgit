@@ -2,13 +2,13 @@
 
 //! `stg commit` implementation.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::{Arg, ArgMatches};
 
 use crate::{
     color::get_color_stdout,
     ext::{CommitExtended, RepositoryExtended},
-    patch::{patchrange, PatchName, PatchRange, RangeConstraint},
+    patch::{PatchName, PatchRange, RangeConstraint, patchrange},
     stack::{InitializationPolicy, Stack, StackStateAccess},
 };
 

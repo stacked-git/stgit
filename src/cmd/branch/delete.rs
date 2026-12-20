@@ -2,7 +2,7 @@
 
 //! `stg branch --delete` implementation.
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 
 use crate::{
     branchloc::BranchLocator,

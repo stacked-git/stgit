@@ -4,12 +4,12 @@
 
 use std::{collections::BTreeMap, rc::Rc, str::FromStr};
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use bstr::ByteSlice;
 
 use super::{
-    state::StackState, transaction::TransactionBuilder, upgrade::stack_upgrade, PatchState,
-    StackAccess, StackStateAccess,
+    PatchState, StackAccess, StackStateAccess, state::StackState, transaction::TransactionBuilder,
+    upgrade::stack_upgrade,
 };
 use crate::{
     branchloc::BranchLocator,

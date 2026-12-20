@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-use winnow::{error::ErrMode, Parser};
+use winnow::{Parser, error::ErrMode};
 
 use super::{
     super::{
@@ -459,7 +459,7 @@ fn oid_prefix_parsing() {
             .parse_peek("abc123FEDCBA000")
             .unwrap()
             .1
-             .0,
+            .0,
         prefix("abc123fedcba")
     );
     assert_eq!(

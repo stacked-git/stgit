@@ -7,14 +7,14 @@ use std::{
     str::FromStr,
 };
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use clap::{Arg, ArgMatches};
 
 use crate::{
     argset,
     color::get_color_stdout,
     ext::RepositoryExtended,
-    patch::{patchrange, PatchName, PatchRange, RangeConstraint},
+    patch::{PatchName, PatchRange, RangeConstraint, patchrange},
     stack::{InitializationPolicy, Stack, StackStateAccess},
     stupid::Stupid,
 };

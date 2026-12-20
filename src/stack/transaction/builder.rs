@@ -5,9 +5,9 @@ use std::collections::BTreeMap;
 use anyhow::Result;
 
 use super::{
+    ExecuteContext, StackTransaction,
     options::{ConflictMode, TransactionOptions},
     ui::TransactionUserInterface,
-    ExecuteContext, StackTransaction,
 };
 use crate::stack::{Stack, StackAccess, StackStateAccess};
 

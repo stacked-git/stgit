@@ -3,9 +3,9 @@
 //! Parsing support for numbers.
 
 use winnow::{
+    ModalResult, Parser,
     ascii::digit1,
     combinator::{alt, opt},
-    ModalResult, Parser,
 };
 
 use super::Sign;

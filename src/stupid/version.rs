@@ -1,6 +1,6 @@
 use std::str::FromStr;
 
-use anyhow::{anyhow, Context};
+use anyhow::{Context, anyhow};
 
 #[derive(Clone, Debug, PartialEq, PartialOrd)]
 pub(crate) struct StupidVersion {

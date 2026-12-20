@@ -2,7 +2,7 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 
 static SIGNALED: AtomicBool = AtomicBool::new(false);
 static CRITICAL: AtomicBool = AtomicBool::new(false);

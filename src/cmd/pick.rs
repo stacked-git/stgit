@@ -8,7 +8,7 @@ use std::{
     str::FromStr,
 };
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use bstr::ByteSlice;
 use clap::Arg;
 
@@ -18,7 +18,7 @@ use crate::{
     color::get_color_stdout,
     ext::{CommitExtended, RepositoryExtended},
     patch::{
-        revspec, PatchName, RangeConstraint, RangeRevisionSpec, SingleRevisionSpec, StGitRevision,
+        PatchName, RangeConstraint, RangeRevisionSpec, SingleRevisionSpec, StGitRevision, revspec,
     },
     stack::{InitializationPolicy, Stack, StackAccess, StackStateAccess},
     stupid::Stupid,

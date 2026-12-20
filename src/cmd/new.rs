@@ -4,14 +4,14 @@
 
 use std::path::PathBuf;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::{Arg, ArgGroup, ArgMatches};
 
 use super::refresh;
 use crate::{
     color::get_color_stdout,
     ext::{RepositoryExtended, SignatureExtended},
-    patch::{patchedit, PatchName},
+    patch::{PatchName, patchedit},
     stack::{InitializationPolicy, Stack, StackAccess, StackStateAccess},
     stupid::Stupid,
 };

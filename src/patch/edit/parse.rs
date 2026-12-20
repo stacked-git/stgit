@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 /// Parse name and email from string.
 ///

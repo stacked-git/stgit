@@ -12,11 +12,11 @@ use std::{
     process::{Command, Stdio},
 };
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use bstr::{BStr, BString, ByteSlice, ByteVec};
 
 use super::{
-    command::{git_command_error, StupidCommand, StupidExitStatus, StupidOutput},
+    command::{StupidCommand, StupidExitStatus, StupidOutput, git_command_error},
     diff::DiffFiles,
     oid::parse_oid,
     status::{StatusOptions, Statuses},

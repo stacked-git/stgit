@@ -23,7 +23,7 @@ mod wrap;
 
 use std::{ffi::OsString, fmt::Write as _, io::Write as _, path::PathBuf};
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use bstr::ByteSlice;
 use clap::ArgMatches;
 use ext::RepositoryExtended;

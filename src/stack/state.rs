@@ -7,7 +7,7 @@
 
 use std::{collections::BTreeMap, rc::Rc, str};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::{BString, ByteVec};
 
 use super::{access::StackStateAccess, iter::AllPatches, serde::RawStackState};
@@ -214,11 +214,13 @@ impl<'repo> StackState<'repo> {
 
         let simplified_parents: Vec<gix::ObjectId> = match &self.prev {
             Some(prev_commit) => {
-                vec![prev_commit
-                    .parent_ids()
-                    .next()
-                    .expect("prev state commit has a parent")
-                    .detach()]
+                vec![
+                    prev_commit
+                        .parent_ids()
+                        .next()
+                        .expect("prev state commit has a parent")
+                        .detach(),
+                ]
             }
             None => vec![],
         };

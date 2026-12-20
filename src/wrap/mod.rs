@@ -7,5 +7,5 @@ mod partialrefname;
 pub(crate) use self::{
     branch::Branch,
     message::Message,
-    partialrefname::{partial_ref_name, PartialRefName},
+    partialrefname::{PartialRefName, partial_ref_name},
 };

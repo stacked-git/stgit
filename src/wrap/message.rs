@@ -4,7 +4,7 @@
 
 use std::borrow::Cow;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 /// Enum for handling commit messages in various forms.
 ///

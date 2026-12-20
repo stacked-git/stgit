@@ -17,8 +17,8 @@ use std::{rc::Rc, str::FromStr};
 use anyhow::{Context, Result};
 
 use super::{
-    patchrange, GitRevisionSuffix, PatchLikeSpec, PatchRange, RangeConstraint, RangeRevisionSpec,
-    SingleRevisionSpec, StGitBoundaryRevisions, StGitRevision,
+    GitRevisionSuffix, PatchLikeSpec, PatchRange, RangeConstraint, RangeRevisionSpec,
+    SingleRevisionSpec, StGitBoundaryRevisions, StGitRevision, patchrange,
 };
 use crate::{
     ext::RepositoryExtended,

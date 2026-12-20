@@ -7,7 +7,7 @@ use std::{
     rc::Rc,
 };
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::{Arg, ArgGroup, ArgMatches, ValueHint};
 use indexmap::IndexSet;
 
@@ -16,7 +16,7 @@ use crate::{
     color::get_color_stdout,
     ext::{CommitExtended, RepositoryExtended, SignatureExtended},
     hook::run_pre_commit_hook,
-    patch::{patchedit, LocationConstraint, PatchLocator, PatchName},
+    patch::{LocationConstraint, PatchLocator, PatchName, patchedit},
     stack::{InitializationPolicy, Stack, StackAccess, StackStateAccess},
     stupid::{Status, StatusOptions, Statuses, Stupid, StupidContext},
     wrap::Message,

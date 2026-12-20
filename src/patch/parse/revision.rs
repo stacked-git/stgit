@@ -5,11 +5,11 @@
 //! Both patch-like or git-like revision specifications are recognized by StGit.
 
 use winnow::{
+    ModalResult, Parser,
     ascii::{digit1, take_escaped},
     combinator::{alt, delimited, opt, preceded, repeat, terminated},
     stream::Stream,
     token::{none_of, one_of},
-    ModalResult, Parser,
 };
 
 use super::{

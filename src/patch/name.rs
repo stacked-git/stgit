@@ -122,11 +122,7 @@ impl PatchName {
             let len_limit = len_limit.unwrap();
             let mut word_iter = candidate.split('-').filter_map(|w| {
                 let w = w.trim_matches('.');
-                if w.is_empty() {
-                    None
-                } else {
-                    Some(w)
-                }
+                if w.is_empty() { None } else { Some(w) }
             });
             let mut short = String::with_capacity(len_limit);
             short.push_str(word_iter.next().unwrap_or(default_name));

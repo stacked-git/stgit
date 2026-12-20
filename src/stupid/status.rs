@@ -8,7 +8,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::ByteSlice;
 
 use super::oid::parse_oid;
@@ -409,7 +409,7 @@ impl StatusHeaders<'_> {
             match entry.kind_value() {
                 (HeaderKind::BranchOid, b"(initial)") => return None,
                 (HeaderKind::BranchOid, oid_str_bytes) => {
-                    return Some(parse_oid(oid_str_bytes).expect("oid is valid"))
+                    return Some(parse_oid(oid_str_bytes).expect("oid is valid"));
                 }
                 _ => {}
             }
@@ -433,7 +433,7 @@ impl StatusHeaders<'_> {
                             .to_str()
                             .expect("branch name is utf8")
                             .to_string(),
-                    )
+                    );
                 }
                 _ => {}
             }

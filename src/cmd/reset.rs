@@ -2,13 +2,13 @@
 
 //! `stg reset` implementation.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Arg;
 
 use crate::{
     color::get_color_stdout,
     ext::RepositoryExtended,
-    patch::{patchrange, PatchRange, RangeConstraint},
+    patch::{PatchRange, RangeConstraint, patchrange},
     stack::{InitializationPolicy, Stack, StackState},
     stupid::Stupid,
 };

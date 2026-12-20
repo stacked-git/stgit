@@ -2,7 +2,7 @@
 
 //! Add trailers to a commit message.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::ByteSlice;
 use clap::ArgMatches;
 

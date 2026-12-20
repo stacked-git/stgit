@@ -7,7 +7,7 @@ mod revisions;
 
 use std::str::FromStr;
 
-use winnow::{combinator::opt, Parser};
+use winnow::{Parser, combinator::opt};
 
 use super::numbers::unsigned_int;
 use crate::patch::{PatchName, PatchOffsets};

@@ -4,7 +4,7 @@
 
 use std::{fmt::Write, str::FromStr};
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use bstr::ByteSlice;
 use clap::{Arg, ArgMatches};
 
@@ -12,7 +12,7 @@ use crate::{
     argset,
     color::get_color_stdout,
     ext::RepositoryExtended,
-    patch::{patchedit, PatchName, SingleRevisionSpec},
+    patch::{PatchName, SingleRevisionSpec, patchedit},
     print_info_message,
     stack::{InitializationPolicy, Stack, StackAccess, StackStateAccess},
     stupid::Stupid,
@@ -428,9 +428,11 @@ fn interactive_pushback(
                     delete_instructions.push(instructions.remove(index));
                 }
                 assert!(!delete_instructions.is_empty());
-                assert!(delete_instructions
-                    .iter()
-                    .all(|inst| inst.action == Action::Delete));
+                assert!(
+                    delete_instructions
+                        .iter()
+                        .all(|inst| inst.action == Action::Delete)
+                );
                 let to_delete: Vec<&PatchName> = delete_instructions
                     .iter()
                     .map(|inst| &inst.patchname)
@@ -452,9 +454,11 @@ fn interactive_pushback(
                     hide_instructions.push(instructions.remove(index));
                 }
                 assert!(!hide_instructions.is_empty());
-                assert!(hide_instructions
-                    .iter()
-                    .all(|inst| inst.action == Action::Hide));
+                assert!(
+                    hide_instructions
+                        .iter()
+                        .all(|inst| inst.action == Action::Hide)
+                );
                 let to_hide: Vec<PatchName> = hide_instructions
                     .iter()
                     .map(|inst| inst.patchname.clone())

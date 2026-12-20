@@ -2,14 +2,14 @@
 
 //! `stg push` implementation.
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::{Arg, ArgMatches};
 
 use crate::{
     argset,
     color::get_color_stdout,
     ext::RepositoryExtended,
-    patch::{patchrange, PatchName, PatchRange, RangeConstraint},
+    patch::{PatchName, PatchRange, RangeConstraint, patchrange},
     stack::{InitializationPolicy, Stack, StackStateAccess},
     stupid::Stupid,
 };
