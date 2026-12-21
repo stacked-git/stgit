@@ -45,7 +45,7 @@ pub(super) fn dispatch(repo: &gix::Repository, matches: &ArgMatches) -> Result<(
     let new_branchname = if let Some(name) = matches.get_one::<PartialRefName>("new-branch") {
         name
     } else {
-        let suffix = jiff::Zoned::now().strftime("%Y%m%d-%H%M%S");
+        let suffix = jiff::ZonedDateTime::now().strftime("%Y%m%d-%H%M%S");
         generated_branchname = PartialRefName::from_str(&format!("{current_branchname}-{suffix}"))
             .expect("valid partial reference name");
         &generated_branchname
