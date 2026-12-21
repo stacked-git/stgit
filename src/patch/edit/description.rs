@@ -768,7 +768,7 @@ mod tests {
         let description = b"\
         Patch:  patch\n\
         Author: The Author <author@example.com>\n\
-        Date:   2001/04/19 10:25:21 +0600\n\
+        Date:   2001-13-45 10:25:21 +0600\n\
         \n\
         Subject\n\
         \n\

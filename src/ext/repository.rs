@@ -157,23 +157,25 @@ impl RepositoryExtended for gix::Repository {
     }
 
     fn get_current_branch(&self) -> Result<Branch<'_>> {
-        use gix::{head::Kind, refs::Category};
-        match self.head()?.kind {
-            Kind::Symbolic(inner_reference) => {
-                if matches!(inner_reference.name.category(), Some(Category::LocalBranch)) {
-                    let reference = self
-                        .find_reference(&inner_reference.name)
-                        .expect("inner reference is known to be valid");
-                    Ok(Branch::wrap(reference))
-                } else {
-                    Err(anyhow!(
-                        "HEAD points to `{}` which is not a local branch",
-                        inner_reference.name
-                    ))
-                }
-            }
-            Kind::Unborn(full_name) => Err(anyhow!("branch `{full_name}` is unborn")),
-            Kind::Detached { .. } => Err(anyhow!("not on branch, HEAD is detached")),
+        use gix::refs::Category;
+        let head = self.head()?;
+        if head.is_detached() {
+            return Err(anyhow!("not on branch, HEAD is detached"));
+        }
+        if head.is_unborn() {
+            let full_name = head.referent_name().expect("unborn HEAD has a referent");
+            return Err(anyhow!("branch `{full_name}` is unborn"));
+        }
+        let reference = head
+            .try_into_referent()
+            .expect("HEAD is neither detached nor unborn");
+        if matches!(reference.name().category(), Some(Category::LocalBranch)) {
+            Ok(Branch::wrap(reference))
+        } else {
+            Err(anyhow!(
+                "HEAD points to `{}` which is not a local branch",
+                reference.name()
+            ))
         }
     }
 

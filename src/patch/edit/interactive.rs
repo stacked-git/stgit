@@ -43,7 +43,7 @@ pub(super) fn edit_interactive(
 ) -> Result<EditedPatchDescription> {
     use crate::ext::RepositoryExtended;
 
-    let comment_symbol = config.repo.get_comment_symbol();
+    let comment_symbol = config.repo().get_comment_symbol();
     let filename = if patch_desc.diff.is_some() {
         EDIT_FILE_NAME_DIFF
     } else {

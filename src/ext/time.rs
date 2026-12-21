@@ -19,38 +19,51 @@ pub(crate) trait TimeExtended {
     /// | `gitoxide default`| `Thu Jan 6 2022 09:32:07 -0500`  |
     fn parse_time(time_str: &str) -> Result<gix::date::Time> {
         let time_str = time_str.trim();
-        let zoned_now = jiff::Zoned::try_from(std::time::SystemTime::now())
-            .unwrap_or_else(|_| jiff::Zoned::now());
-
-        if time_str == "now" {
-            return Ok(gix::date::Time::new(
-                zoned_now.timestamp().as_second(),
-                zoned_now.offset().seconds(),
+        let time = parse_any_time(time_str)?;
+        // Git cannot represent times before the epoch: it rejects such dates and
+        // fsck flags commits that carry them.
+        if time.seconds < 0 {
+            return Err(anyhow!(
+                "invalid date `{time_str}`: dates before 1970 are not supported"
             ));
         }
+        Ok(time)
+    }
+}
 
-        if let Ok(time) = gix::date::parse(time_str, Some(zoned_now.clone())) {
-            return Ok(time);
-        }
+/// Parse a time string without regard to whether git can represent the result.
+fn parse_any_time(time_str: &str) -> Result<gix::date::Time> {
+    let zoned_now = gix::date::ZonedDateTime::try_from(std::time::SystemTime::now())
+        .unwrap_or_else(|_| gix::date::ZonedDateTime::now());
 
-        // A date-time that is only missing its UTC offset is retried with the local
-        // offset appended. Only do that for something that looks like a time of day:
-        // git's approxidate reads the appended offset as part of a relative date, so
-        // "a long time ago" would otherwise become "a long time ago-04:00", which
-        // parses as four seconds ago.
-        if time_str.contains(':') && time_str.ends_with(|c: char| c.is_ascii_digit()) {
-            for with_offset in [
-                format!("{time_str} {}", zoned_now.strftime("%z")),
-                format!("{time_str}{}", zoned_now.strftime("%:z")),
-            ] {
-                if let Ok(time) = gix::date::parse(&with_offset, Some(zoned_now.clone())) {
-                    return Ok(time);
-                }
+    if time_str == "now" {
+        return Ok(gix::date::Time::new(
+            zoned_now.timestamp().as_second(),
+            zoned_now.offset().seconds(),
+        ));
+    }
+
+    if let Ok(time) = gix::date::parse(time_str, Some(zoned_now.clone())) {
+        return Ok(time);
+    }
+
+    // A date-time that is only missing its UTC offset is retried with the local
+    // offset appended. Only do that for something that looks like a time of day:
+    // git's approxidate reads the appended offset as part of a relative date, so
+    // "a long time ago" would otherwise become "a long time ago-04:00", which
+    // parses as four seconds ago.
+    if time_str.contains(':') && time_str.ends_with(|c: char| c.is_ascii_digit()) {
+        for with_offset in [
+            format!("{time_str} {}", zoned_now.strftime("%z")),
+            format!("{time_str}{}", zoned_now.strftime("%:z")),
+        ] {
+            if let Ok(time) = gix::date::parse(&with_offset, Some(zoned_now.clone())) {
+                return Ok(time);
             }
         }
-
-        Err(anyhow!("invalid date `{time_str}`"))
     }
+
+    Err(anyhow!("invalid date `{time_str}`"))
 }
 
 impl TimeExtended for gix::date::Time {}
@@ -82,6 +95,19 @@ mod tests {
         let time = Time::parse_time("@123456").unwrap();
         assert_eq!(time.seconds, 123456);
         assert_eq!(time.offset, 0);
+    }
+
+    /// Like git, reject dates that would need a negative timestamp.
+    #[test]
+    fn parse_time_before_epoch() {
+        assert!(Time::parse_time("28 Jan 1813").is_err());
+        assert!(Time::parse_time("1969-12-31 23:59:59 +0000").is_err());
+        assert_eq!(
+            Time::parse_time("1970-01-01 00:00:00 +0000")
+                .unwrap()
+                .seconds,
+            0
+        );
     }
 
     #[test]
