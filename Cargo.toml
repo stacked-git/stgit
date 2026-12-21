@@ -3,7 +3,7 @@ name = "stgit"
 version = "2.7.0"
 description = "Stack-based patch management for Git"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 authors = [
   "Catalin Marinas <catalin.marinas@gmail.com>",
   "Peter Grayson <pete@jpgrayson.net>",
