@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.7.1 2026-12-22
+
+### Fixed
+
+- fix: let pagers started by git read from the terminal (#620)
+- fix: exit quietly when output is a broken pipe
+- fix(completion): complete sink target patches in bash and fish (#646)
+- fix: reject dates before 1970, which git cannot represent
+
+### Changed
+
+- feat: accept slash-separated dates such as "2001/04/19", as git does
+- docs: document stack change sigils in stg(1) (#655)
+- docs(import): explain the default strip level (#653)
+- chore: bump MSRV to 1.95
+- chore: update gix to 0.91, addressing GHSA-q54r-jf2p-rfr2
+- chore: update jiff to 1.1
+- chore: update clap to 4.6.10
+- chore: update dependencies
+
+
 ## 2.7.0 2026-10-11
 
 ### Added
